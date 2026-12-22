@@ -29,6 +29,10 @@ import java.util.Set;
 import io.github.libxposed.service.XposedService;
 
 public final class MainActivity extends Activity implements ChromeXApp.Listener {
+    @Override protected void attachBaseContext(android.content.Context base) {
+        super.attachBaseContext(com.yagay.common.sdk.plugin.YPluginRuntime.wrap(base));
+    }
+
     private LinearLayout content;
     private TextView status;
     private SharedPreferences prefs;
